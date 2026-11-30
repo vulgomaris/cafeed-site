@@ -1,0 +1,155 @@
+/* Página inicial do Cafeed (dez/2026): "carvão sobre papel".
+   Tese visual: linha trêmula de mão, sombras em hachura, grão de papel, luz quente, poucas peças e grandes, menta só como destaque.
+   Tese de movimento: o café conduz. A jarra enche a xícara "é sua", ela transborda pela toalha, o café pinga e desce pelo bairro
+   (explora, salva, compartilha, convida) até uma xícara que viaja para a mesa da cafeteria; a cadeira é puxada até a mesa e o
+   guardanapo cai e vira a foto dos fundadores. Líquido devagar e sem quicar; objetos com peso. Menos movimento = tudo no lugar.
+   Tudo aqui fica dentro de .casa para não mexer nas outras páginas. O motor está em inicio.js. */
+
+.casa { --caramelo-escuro: #8f5d2c; --caramelo-claro: #e0b58a; --grao: #1c120b;
+  --pouso: cubic-bezier(.175, .885, .32, 1.275); --entra: cubic-bezier(.05, .7, .1, 1);
+  background: var(--leite); color: var(--tinta); overflow-x: hidden; }
+.casa .mao { font-family: 'Caveat', cursive; font-weight: 600; }
+.casa .largura { position: relative; z-index: 2; }
+
+/* papel: grão sutil em tudo que é claro */
+.casa .papel { position: relative; }
+.casa .papel::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .55; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .17  0 0 0 0 .11  0 0 0 0 .08  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); }
+
+.casa .botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.casa .btn { display: inline-flex; flex-direction: column; line-height: 1.15; text-decoration: none; font-weight: 800; border: 2.5px solid var(--tinta); border-radius: 16px; padding: 11px 20px; background: var(--menta); color: var(--tinta); box-shadow: 4px 4px 0 var(--tinta); transition: transform .12s, box-shadow .12s; }
+.casa .btn span { font-weight: 600; font-size: 13px; }
+.casa .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tinta); }
+.casa .btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--tinta); }
+.casa .btn.vazado { background: var(--espuma); }
+
+/* ---------- o passeio: abertura + bairro dividem o mesmo fio de café ---------- */
+#passeio { position: relative; }
+#rota { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+
+/* ---------- abertura ---------- */
+.casa .abertura { padding: 50px 0 56px; overflow: hidden; }
+.casa .abertura .largura { display: grid; gap: 10px; align-items: end; z-index: auto; }
+@media (min-width: 900px) { .casa .abertura .largura { grid-template-columns: .85fr 1.25fr; } #cena { margin-right: -40px; } }
+.casa .abertura .texto { position: relative; z-index: 2; }
+.casa .abertura h1 { font-size: clamp(44px, 7vw, 98px); }
+.casa .abertura h1 span + span { color: var(--torra); }
+.casa .abertura .lede { font-size: clamp(18px, 1.8vw, 21px); max-width: 30em; margin: 22px 0 0; text-align: left; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
+.casa .abertura .lede b { color: var(--caramelo-escuro); }
+.casa .convite { margin-top: 22px; color: var(--torra); font-size: 28px; rotate: -2deg; }
+#cena { width: 100%; overflow: visible; }
+/* no celular, o fio da luminária não passa por cima do texto, e o "no navegador" fica só no fim da página */
+#cena .fio-longo { display: none; }
+@media (min-width: 900px) { #cena .fio-longo { display: inline; } }
+@media (max-width: 899px) {
+  #cena { overflow: hidden; }
+  .casa .abertura .botoes { flex-wrap: nowrap; }
+  .casa .abertura .botoes .btn { flex: 1; min-width: 0; padding: 11px 14px; }
+  .casa .abertura .botoes .btn.vazado { display: none; }
+}
+.casa .pingo { opacity: 0; }
+.casa .pingando .pingo { animation: pinga 1.6s cubic-bezier(.4, 0, 1, 1) infinite; }
+.casa .pingando .pingo:nth-of-type(2) { animation-delay: .8s; }
+@keyframes pinga { 0% { opacity: 0; transform: translateY(0) scale(.6, .8); } 15% { opacity: 1; transform: translateY(0) scale(1, 1.15); } 100% { opacity: 1; transform: translateY(150px) scale(.9, 1.2); } }
+.casa .vapor path { animation: vapor 3s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+.casa .vapor path:nth-child(2) { animation-delay: .6s; } .casa .vapor path:nth-child(3) { animation-delay: 1.2s; }
+@keyframes vapor { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-24px); } }
+
+/* ---------- o bairro ---------- */
+#bairro { position: relative; padding: 30px 0 0; }
+#mapa-fundo { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 0; }
+.casa .pino-deco { transform-box: fill-box; transform-origin: center bottom; transform: scale(0); transition: transform .6s var(--pouso); }
+.casa .pino-deco.on { transform: scale(1); }
+
+.casa .capitulo { position: relative; padding: 70px 0; }
+.casa .capitulo .largura { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) {
+  .casa .capitulo .largura { grid-template-columns: 1fr 130px 1fr; }
+  .casa .capitulo.inverte .texto-cap { order: 3; } .casa .capitulo.inverte .parada { order: 2; } .casa .capitulo.inverte .tela-cel { order: 1; }
+}
+.casa .parada { justify-self: center; width: 64px; height: 76px; position: relative; }
+.casa .parada svg { width: 100%; height: 100%; transform-origin: center bottom; transform: scale(.55); filter: grayscale(1); opacity: .45; transition: filter .3s, opacity .3s; }
+.casa .parada.on svg { transform: scale(1); filter: none; opacity: 1; animation: chegou .7s var(--pouso); }
+@keyframes chegou { 0% { transform: scale(.55); } 45% { transform: scale(1.12, .88); } 70% { transform: scale(.96, 1.05); } 100% { transform: scale(1); } }
+.casa .parada::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 70px; height: 18px; margin-left: -35px; border-radius: 50%; border: 2px solid var(--torra); opacity: 0; pointer-events: none; }
+.casa .parada.on::after { animation: respingo .9s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes respingo { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.6); } }
+
+.casa .texto-cap { background: var(--espuma); border: 2px solid var(--tinta); border-radius: 20px; padding: 28px 30px; box-shadow: 6px 6px 0 var(--tinta); max-width: 470px; justify-self: center; position: relative; }
+.casa .verbo { font-family: var(--cartaz); font-weight: 900; font-size: 14px; letter-spacing: .03em; color: var(--espuma); background: var(--torra); border-radius: 999px; padding: 8px 16px; display: inline-block; text-transform: uppercase; }
+.casa .texto-cap h2 { font-size: clamp(28px, 3.4vw, 42px); margin: 14px 0 0; }
+.casa .texto-cap p { margin: 12px 0 0; }
+.casa .texto-cap .mao { font-size: 27px; color: var(--torra); margin-top: 10px; line-height: 1.15; }
+.casa .mini { margin-top: 16px; height: 96px; overflow: visible; }
+.casa .tela-cel { width: 100%; max-width: 270px; justify-self: center; aspect-ratio: 540/1096; border: 4px solid var(--tinta); border-radius: 36px; overflow: hidden; background: var(--tinta); box-shadow: 9px 9px 0 rgba(43, 29, 20, .9); position: relative; }
+.casa .tela-cel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.casa .tela-cel .carimbo { position: absolute; z-index: 2; }
+@media (max-width: 899px) { .casa .tela-cel { max-width: 220px; } .casa .parada { order: -1; } }
+
+.casa .surge { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .9s var(--entra); }
+.casa .surge.on { opacity: 1; transform: none; }
+.casa .pula { opacity: 0; transform: translateY(-30px) rotate(-6deg) scale(.8); transition: opacity .3s, transform .8s var(--pouso); transition-delay: .3s; }
+.casa .on .pula, .casa .pula.on { opacity: 1; transform: none; }
+
+.casa .chegada { position: relative; padding: 60px 0 10px; text-align: center; }
+.casa .chegada .xicara-final { width: 170px; margin: 0 auto 6px; visibility: hidden; display: block; }
+.casa .chegada .mao { font-size: 30px; color: var(--torra); position: relative; z-index: 2; }
+
+/* peças que viajam entre as partes: ficam escondidas até o motor medir onde começam */
+#viajante, #cadeira-viaja, #guardanapo { visibility: hidden; }
+.medido #viajante, .medido #cadeira-viaja, .medido #guardanapo { visibility: visible; }
+#viajante { position: absolute; z-index: 30; left: 0; top: 0; width: 170px; pointer-events: none; transform-origin: 50% 100%; will-change: transform; overflow: visible; }
+#viajante .vapor { opacity: 0; transition: opacity .6s; }
+#viajante.pousou .vapor { opacity: 1; }
+/* a cadeira passa por trás das mesas: fica acima dos fundos e abaixo do conteúdo */
+#cadeira-viaja { position: absolute; z-index: 1; left: 0; top: 0; pointer-events: none; transform-origin: 50% 100%; will-change: transform; overflow: visible; }
+#cadeira-viaja.chegou { visibility: hidden !important; }
+
+/* ---------- a cafeteria ---------- */
+.casa .cafeteria { position: relative; background: var(--caramelo); color: var(--tinta); padding: 0 0 90px; }
+.casa .toldo { height: 64px; background: repeating-linear-gradient(90deg, var(--menta) 0 60px, var(--leite) 60px 120px);
+  -webkit-mask: radial-gradient(30px at 30px 100%, #0000 98%, #000) 0 0 / 60px 100%; mask: radial-gradient(30px at 30px 100%, #0000 98%, #000) 0 0 / 60px 100%; }
+.casa .cafeteria .largura { display: grid; gap: 36px; align-items: center; padding-top: 60px; }
+@media (min-width: 900px) { .casa .cafeteria .largura { grid-template-columns: 1.1fr 1fr; } }
+.casa .cafeteria h2 { font-size: clamp(36px, 5vw, 64px); }
+.casa .cafeteria .frase { font-size: 20px; margin: 16px 0 0; max-width: 30em; }
+.casa .vantagens { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.casa .vantagens li { display: flex; gap: 12px; align-items: baseline; }
+.casa .vantagens li::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--menta); border: 2px solid var(--tinta); translate: 0 1px; }
+.casa .balcao { width: 100%; max-width: 460px; justify-self: center; overflow: visible; }
+
+/* ---------- senta ---------- */
+.casa .final { text-align: center; padding: 100px 0 0; overflow: hidden; }
+.casa .final h2 { font-size: clamp(42px, 7.5vw, 104px); }
+.casa .final h2 span + span { color: var(--torra); }
+.casa .final .botoes { justify-content: center; }
+.casa .final .mesa-cheia { width: 100%; max-width: 640px; margin: 30px auto 0; overflow: hidden; }
+
+/* ---------- sobre nós ---------- */
+.casa .nos { background: var(--espuma); padding: 90px 0; border-top: 2px solid var(--tinta); }
+.casa .nos .largura { display: grid; gap: 30px; align-items: center; max-width: 980px; }
+@media (min-width: 860px) { .casa .nos .largura { grid-template-columns: 300px 1fr; } }
+.casa .nos h2 { font-size: clamp(32px, 4.4vw, 52px); }
+.casa .nos .sub { font-size: 30px; color: var(--torra); margin-top: 6px; }
+.casa .nos p { margin: 14px 0 0; max-width: 38em; }
+.casa .nos .assina { font-size: 34px; color: var(--torra); margin-top: 10px; }
+.casa .album { display: grid; justify-items: center; }
+#foto-lugar { width: 260px; height: 300px; }
+#brinde { width: 240px; margin-top: 14px; position: relative; overflow: visible; }
+.casa .brinde path { transform-box: fill-box; transform-origin: bottom center; transform: scale(0); transition: transform .35s var(--pouso); }
+.casa .brinde.on path { transform: scale(1); }
+/* o guardanapo que cai da mesa e vira a foto de vocês */
+#guardanapo { position: absolute; z-index: 30; left: 0; top: 0; width: 260px; height: 300px; pointer-events: none; perspective: 900px; will-change: transform; }
+#guardanapo .vira { position: absolute; inset: 0; transform-style: preserve-3d; }
+#guardanapo .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+#guardanapo .frente svg.papel-g { position: absolute; inset: 0; width: 100%; height: 100%; }
+#guardanapo .frente .simbolo-g { position: absolute; left: 50%; top: 50%; width: 46%; translate: -50% -52%; color: var(--torra); rotate: -3deg; }
+#guardanapo .verso { transform: rotateY(180deg); background: var(--espuma); border: 2px solid var(--tinta); box-shadow: 6px 6px 0 rgba(43, 29, 20, .85); padding: 14px 14px 0; }
+#guardanapo .verso img { width: 100%; height: auto; aspect-ratio: 520 / 549; object-fit: cover; border: 1.5px solid var(--tinta); filter: sepia(.18) contrast(1.02); display: block; }
+#guardanapo .verso .legenda { font-family: 'Caveat', cursive; font-weight: 600; font-size: 28px; color: var(--torra); text-align: center; line-height: 1; margin-top: 6px; }
+#guardanapo .fita { position: absolute; left: 50%; top: -14px; width: 86px; height: 26px; margin-left: -43px; background: rgba(202, 254, 237, .85); border: 1.5px solid rgba(43, 29, 20, .35); rotate: -4deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .casa .vapor path, .casa .pingando .pingo, .casa .parada.on svg, .casa .parada.on::after { animation: none; }
+  .casa .surge, .casa .pula, .casa .pino-deco, .casa .parada svg { opacity: 1; transform: none; filter: none; transition: none; }
+}

@@ -42,7 +42,7 @@ a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-r
 .cartaz-g { font-size: clamp(46px, 11vw, 140px); }
 
 /* ---------- faixa que corre ---------- */
-.faixa { background: var(--tinta); color: var(--menta); overflow: hidden; white-space: nowrap; font-family: var(--cartaz); font-weight: 600; font-size: 13px; text-transform: lowercase; letter-spacing: 0.01em; }
+.faixa { background: var(--torra); color: var(--leite); overflow: hidden; white-space: nowrap; font-family: var(--cartaz); font-weight: 600; font-size: 13px; text-transform: lowercase; letter-spacing: 0.01em; }
 .faixa-trilho { display: inline-flex; align-items: center; gap: 18px; padding: 9px 0; }
 .faixa-simbolo { width: 24px; height: auto; flex: none; color: #cafeed; }
 @media (prefers-reduced-motion: no-preference) {
@@ -51,7 +51,7 @@ a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-r
 @keyframes correr { to { transform: translateX(-50%); } }
 
 /* ---------- topo ---------- */
-.topo { position: sticky; top: 0; z-index: 20; background: var(--espuma); color: var(--tinta); border-bottom: 2px solid var(--tinta); }
+.topo { position: sticky; top: 0; z-index: 20; background: var(--menta); color: var(--tinta); }
 /* as seções não ficam escondidas atrás do menu fixo */
 section[id], #topo { scroll-margin-top: 96px; }
 @media (max-width: 760px) { section[id] { scroll-margin-top: 120px; } }
@@ -73,8 +73,8 @@ a.idioma:hover { text-decoration: none; opacity: .7; }
 .idiomas.anda .idioma-bolinha { transition: transform .32s cubic-bezier(.3, .8, .25, 1), width .32s cubic-bezier(.3, .8, .25, 1); }
 @media (prefers-reduced-motion: reduce) { .idiomas.anda .idioma-bolinha { transition: none; } }
 /* Entrar: abre o app no navegador */
-.entrar { text-decoration: none; font-weight: 700; font-size: 15px; color: var(--tinta); background: var(--menta); border: 2px solid var(--tinta); border-radius: 999px; padding: 6px 14px; margin-left: 8px; white-space: nowrap; }
-.entrar:hover { background: #b3f3dd; }
+.entrar { text-decoration: none; font-weight: 700; font-size: 15px; color: var(--menta); background: var(--tinta); border: 2px solid var(--tinta); border-radius: 999px; padding: 6px 14px; margin-left: 8px; white-space: nowrap; }
+.entrar:hover { background: var(--torra); border-color: var(--torra); }
 .topo-linha .nav { margin-left: auto; }
 /* em tela estreita, o menu vai para uma segunda linha e corre de lado se não couber */
 @media (max-width: 760px) {
@@ -265,6 +265,11 @@ a.loja:hover { transform: translate(-1px, -1px); }
 .rodape-redes { display: flex; flex-wrap: wrap; gap: 10px; }
 .rodape-insta { display: inline-flex !important; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; border: 2px solid var(--menta); border-radius: 999px; padding: 6px 14px 6px 10px !important; }
 .rodape-insta:hover { background: var(--menta); color: var(--tinta) !important; }
+/* selo ElevenLabs Grants: discreto, abaixo da linha do rodapé */
+.rodape-selo { margin-top: 20px; }
+.rodape-selo a { padding: 0; opacity: .75; transition: opacity .2s; }
+.rodape-selo a:hover, .rodape-selo a:focus-visible { opacity: 1; }
+.rodape-selo img { display: block; width: 200px; height: auto; }
 .contato-insta { font-size: 17px; }
 .contato-insta a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--torra); vertical-align: middle; }
 
@@ -334,7 +339,7 @@ a.loja:hover { transform: translate(-1px, -1px); }
 .mais summary:focus-visible { outline: 3px solid var(--menta); outline-offset: 3px; border-radius: 6px; }
 .mais[open] { margin-bottom: 4px; }
 
-@media (prefers-color-scheme: dark) { .topo { background: #1c120b; color: #f2e9dc; border-bottom-color: #3d2b1f; } .topo .nav a { color: #f2e9dc; } .marca { color: var(--menta); } .idiomas { background: var(--menta); } .idioma { color: var(--tinta); } .idioma-bolinha { background: var(--tinta); } .idioma[aria-current], .idioma.aceso { color: var(--menta); } .idioma[aria-current].apagado { color: var(--tinta); } .idiomas:not(.pronto) .idioma[aria-current] { background: var(--tinta); } }
+/* o menu é menta com o logo marrom (as cores do ícone do app) também no modo escuro */
 @media (prefers-color-scheme: dark) { .contato-insta a { color: #e0b58a; } }
 
 /* ---------- toalha xadrez da marca ---------- */
@@ -362,3 +367,36 @@ a.loja:hover { transform: translate(-1px, -1px); }
   .fim .largura { background: #1c120b; border-color: var(--menta); box-shadow: 10px 10px 0 #000; }
   .fim .cartaz, .fim-frase { color: #f2e9dc; }
 }
+
+/* ---------- página inicial nova: o título continua escuro no modo escuro (a página é "papel") ---------- */
+.casa .abertura h1 { color: var(--tinta); }
+
+/* ---------- parcerias (página própria, tom institucional) ---------- */
+.parc { background: var(--leite); color: var(--tinta); }
+.parc-abre { background: var(--torra); color: var(--leite); padding: 80px 0 70px; }
+.parc-abre h1 { font-size: clamp(38px, 5.6vw, 72px); color: var(--menta); max-width: 14ch; }
+.parc-abre p { font-size: 21px; max-width: 34em; margin: 22px 0 0; }
+.parc-btn { display: inline-block; text-decoration: none; font-weight: 800; border: 2.5px solid var(--tinta); border-radius: 14px; padding: 13px 22px; background: var(--menta); color: var(--tinta); box-shadow: 4px 4px 0 var(--tinta); margin-top: 28px; }
+.parc-bloco { padding: 80px 0; }
+.parc-bloco + .parc-bloco { border-top: 2px solid #e2cfb0; }
+.parc h2 { font-size: clamp(28px, 3.6vw, 44px); }
+.parc-intro { max-width: 40em; margin: 16px 0 0; color: #4a3b30; }
+.parc-grade { display: grid; gap: 20px; margin-top: 40px; }
+@media (min-width: 760px) { .parc-grade { grid-template-columns: repeat(2, 1fr); } }
+.parc-item { background: var(--espuma); border: 2px solid var(--tinta); border-radius: 18px; padding: 26px; }
+.parc-item h3 { margin: 0; font-size: 21px; }
+.parc-item p { margin: 8px 0 0; font-size: 17px; color: #4a3b30; }
+.parc-num { width: 44px; height: 44px; border-radius: 12px; background: var(--menta); border: 2px solid var(--tinta); display: grid; place-items: center; margin-bottom: 14px; font-weight: 900; font-family: var(--cartaz); }
+.parc-passos { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 18px; counter-reset: p; }
+@media (min-width: 760px) { .parc-passos { grid-template-columns: repeat(3, 1fr); } }
+.parc-passos li { counter-increment: p; padding-top: 16px; border-top: 4px solid var(--torra); }
+.parc-passos li::before { content: '0' counter(p); font-family: var(--cartaz); font-weight: 900; font-size: 30px; color: var(--torra); display: block; }
+.parc-passos h3 { margin: 6px 0 0; font-size: 20px; }
+.parc-passos p { margin: 6px 0 0; font-size: 17px; color: #4a3b30; }
+.parc-publico { display: grid; gap: 14px; margin: 30px 0 0; list-style: none; padding: 0; }
+.parc-publico li { padding-left: 26px; position: relative; }
+.parc-publico li::before { content: ''; position: absolute; left: 0; top: .55em; width: 12px; height: 12px; border-radius: 50%; background: var(--caramelo); border: 2px solid var(--tinta); }
+.parc-fim { background: var(--tinta); color: var(--leite); padding: 80px 0; text-align: center; }
+.parc-fim h2 { color: var(--menta); }
+.parc-fim p { max-width: 34em; margin: 16px auto 0; }
+.parc-fim .parc-btn { box-shadow: 4px 4px 0 var(--menta); border-color: var(--menta); }
