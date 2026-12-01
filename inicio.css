@@ -36,7 +36,7 @@
 .casa .abertura h1 { font-size: clamp(38px, 16.4cqi, 96px); }
 .casa .abertura h1 span:last-child { color: var(--torra); }
 .casa .abertura .lede { font-size: clamp(18px, 1.8vw, 21px); max-width: 30em; margin: 22px 0 0; text-align: left; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
-.casa .abertura .lede b { color: var(--caramelo-escuro); }
+.casa .abertura .lede b { color: var(--torra); }
 .casa .convite { margin-top: 22px; color: var(--torra); font-size: 28px; rotate: -2deg; }
 #cena { width: 100%; overflow: visible; }
 /* no celular, o fio da luminária não passa por cima do texto, e o "no navegador" fica só no fim da página */
