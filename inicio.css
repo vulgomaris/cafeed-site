@@ -30,10 +30,11 @@
 /* ---------- abertura ---------- */
 .casa .abertura { padding: 50px 0 56px; overflow: hidden; }
 .casa .abertura .largura { display: grid; gap: 10px; align-items: end; z-index: auto; }
-@media (min-width: 900px) { .casa .abertura .largura { grid-template-columns: .85fr 1.25fr; } #cena { margin-right: -40px; } }
-.casa .abertura .texto { position: relative; z-index: 2; }
-.casa .abertura h1 { font-size: clamp(44px, 7vw, 98px); }
-.casa .abertura h1 span + span { color: var(--torra); }
+/* a mesma proporção nos três idiomas (a do espanhol): texto 45%, desenho 55%; o título acompanha a largura da coluna */
+@media (min-width: 900px) { .casa .abertura .largura { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); } #cena { margin-right: -40px; } }
+.casa .abre-texto { position: relative; z-index: 2; container-type: inline-size; }
+.casa .abertura h1 { font-size: clamp(38px, 16.4cqi, 96px); }
+.casa .abertura h1 span:last-child { color: var(--torra); }
 .casa .abertura .lede { font-size: clamp(18px, 1.8vw, 21px); max-width: 30em; margin: 22px 0 0; text-align: left; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; }
 .casa .abertura .lede b { color: var(--caramelo-escuro); }
 .casa .convite { margin-top: 22px; color: var(--torra); font-size: 28px; rotate: -2deg; }
@@ -45,7 +46,6 @@
   #cena { overflow: hidden; }
   .casa .abertura .botoes { flex-wrap: nowrap; }
   .casa .abertura .botoes .btn { flex: 1; min-width: 0; padding: 11px 14px; }
-  .casa .abertura .botoes .btn.vazado { display: none; }
 }
 .casa .pingo { opacity: 0; }
 .casa .pingando .pingo { animation: pinga 1.6s cubic-bezier(.4, 0, 1, 1) infinite; }
@@ -110,7 +110,7 @@
 .casa .toldo { height: 64px; background: repeating-linear-gradient(90deg, var(--menta) 0 60px, var(--leite) 60px 120px);
   -webkit-mask: radial-gradient(30px at 30px 100%, #0000 98%, #000) 0 0 / 60px 100%; mask: radial-gradient(30px at 30px 100%, #0000 98%, #000) 0 0 / 60px 100%; }
 .casa .cafeteria .largura { display: grid; gap: 36px; align-items: center; padding-top: 60px; }
-@media (min-width: 900px) { .casa .cafeteria .largura { grid-template-columns: 1.1fr 1fr; } }
+@media (min-width: 900px) { .casa .cafeteria .largura { grid-template-columns: 1.1fr 1fr; align-items: end; } }
 .casa .cafeteria h2 { font-size: clamp(36px, 5vw, 64px); }
 .casa .cafeteria .frase { font-size: 20px; margin: 16px 0 0; max-width: 30em; }
 .casa .vantagens { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }

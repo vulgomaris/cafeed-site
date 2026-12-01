@@ -167,8 +167,8 @@
   function medeCadeira() {
     const bb = cadeiraFim.querySelector('use').getBBox();
     cadeira.setAttribute('viewBox', `${340 - bb.x - bb.width} ${bb.y} ${bb.width} ${bb.height}`);
-    const r = $('balcao').getBoundingClientRect(), b = cadeiraFim.getBoundingClientRect(), h0 = r.height * 150 / 300;
-    trajetoCadeira = { x0: r.left + r.width * (292 / 460) + scrollX, y0: r.top + r.height * (296 / 300) + scrollY, h0, x1: b.left + b.width / 2 + scrollX, y1: b.bottom + scrollY, h1: b.height, prop: bb.width / bb.height };
+    const r = $('balcao').getBoundingClientRect(), b = cadeiraFim.getBoundingClientRect(), h0 = r.height * 150 / 380;
+    trajetoCadeira = { x0: r.left + r.width * (332 / 460) + scrollX, y0: r.top + r.height * (376 / 380) + scrollY, h0, x1: b.left + b.width / 2 + scrollX, y1: b.bottom + scrollY, h1: b.height, prop: bb.width / bb.height };
   }
   function puxaCadeira() {
     if (!trajetoCadeira) return;
