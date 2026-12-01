@@ -254,7 +254,7 @@ a.loja:hover { transform: translate(-1px, -1px); }
 
 /* ---------- rodapé ---------- */
 .rodape { background: var(--tinta); color: var(--menta); padding: 32px 0 36px; }
-.rodape-marca { padding: 0 !important; margin-right: auto; }
+.rodape-marca { padding: 0 !important; }
 .rodape-logo { width: 104px; height: auto; color: var(--menta); }
 .rodape-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 15px; }
 .rodape nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
@@ -266,10 +266,11 @@ a.loja:hover { transform: translate(-1px, -1px); }
 .rodape-insta { display: inline-flex !important; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; border: 2px solid var(--menta); border-radius: 999px; padding: 6px 14px 6px 10px !important; }
 .rodape-insta:hover { background: var(--menta); color: var(--tinta) !important; }
 /* selo ElevenLabs Grants: discreto, abaixo da linha do rodapé */
-.rodape-selo { margin-top: 20px; }
-.rodape-selo a { padding: 0; opacity: .75; transition: opacity .2s; }
-.rodape-selo a:hover, .rodape-selo a:focus-visible { opacity: 1; }
-.rodape-selo img { display: block; width: 200px; height: auto; }
+/* selo ElevenLabs Grants: pequeno, ao lado do logo do Cafeed */
+.rodape-marca { margin-right: 0; }
+.rodape-selo { margin-right: auto; padding: 0 !important; opacity: .75; transition: opacity .2s; }
+.rodape-selo:hover, .rodape-selo:focus-visible { opacity: 1; }
+.rodape-selo img { display: block; width: 130px; height: auto; }
 .contato-insta { font-size: 17px; }
 .contato-insta a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--torra); vertical-align: middle; }
 
